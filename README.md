@@ -23,4 +23,54 @@ Early, clean, and reproducible pipeline for predicting Alzheimer’s disease (AD
 - In the notebook, set:
   ```python
   CSV_PATH = "path/to/your_data.csv"
+  ```
+
 ---
+
+### Quickstart
+
+- Requirements: Python 3.11+ recommended
+- Create and activate a virtual environment and install deps:
+  ```bash
+  make install
+  ```
+- Execute the notebook reproducibly with your dataset:
+  ```bash
+  make run CSV_PATH=path/to/your_data.csv
+  ```
+- Export the executed notebook to HTML:
+  ```bash
+  make export-html
+  ```
+
+### Alternative: run via script
+You can run the notebook headlessly using a small runner script:
+```bash
+python scripts/run_notebook.py --csv path/to/your_data.csv \
+  --in-nb Alzheimers-diagnosis-ml.ipynb \
+  --out-nb outputs/run.ipynb
+```
+
+### Repository structure
+- `Alzheimers-diagnosis-ml.ipynb`: main analysis notebook
+- `scripts/run_notebook.py`: executes the notebook with a `CSV_PATH` parameter
+- `outputs/`: generated executed notebooks/reports (created on demand)
+- `Makefile`: convenient `install`, `run`, `export-html`, `format`, `clean` targets
+- `requirements.txt`: runtime and notebook tooling dependencies
+- `pyproject.toml`: config for Black, Ruff, and isort
+- `.pre-commit-config.yaml`: local lint/format hooks
+- `.github/workflows/ci.yml`: CI to lint and smoke-check export
+
+### Development
+- Install pre-commit hooks (optional but recommended):
+  ```bash
+  pip install pre-commit && pre-commit install
+  ```
+- Code style:
+  - Ruff for linting: `ruff check .`
+  - Black for formatting: `black .`
+  - isort for imports: `isort .`
+
+### Notes
+- Dataset is CC BY 4.0 as cited above. Ensure you comply with the dataset’s license.
+- The notebook expects a valid `CSV_PATH` and will perform EDA, feature selection, clustering, and classification as described above.
