@@ -74,3 +74,10 @@ python scripts/run_notebook.py --csv path/to/your_data.csv \
 ### Notes
 - Dataset is CC BY 4.0 as cited above. Ensure you comply with the dataset’s license.
 - The notebook expects a valid `CSV_PATH` and will perform EDA, feature selection, clustering, and classification as described above.
+
+### Live report (GitHub Pages)
+- On every push to `main`, CI builds and publishes `outputs/report.html` to GitHub Pages.
+- Enable Pages in Settings → Pages → Build and deployment: Source “GitHub Actions”.
+- The live report will be available at a stable URL like:
+  `https://<your-username>.github.io/<your-repo>/report.html`.
+- For pull requests, CI also attaches the HTML as an artifact for preview.
